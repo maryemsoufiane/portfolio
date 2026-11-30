@@ -153,13 +153,15 @@
             <span class="actions"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
           </summary>
           <div class="body">
-            <p>A model that flags fraudulent transactions, trained with a Support Vector Machine.</p>
+            <p>A model that flags fraudulent credit card transactions, served through a Flask web app.</p>
             <ul>
-              <li>Data preprocessing and feature preparation</li>
-              <li>SVM classification and model evaluation</li>
-              <li>Web interface for running predictions</li>
+              <li>Trained on 284k real transactions where only 0.17% are fraud</li>
+              <li>Class-weighted logistic regression with a tuned decision threshold</li>
+              <li>Evaluated with precision, recall and PR-AUC, not just accuracy</li>
+              <li>Flask REST API and web interface that return a fraud probability</li>
             </ul>
-            <ul class="tags"><li>Python</li><li>Scikit-learn</li><li>SVM</li><li>Classification</li></ul>
+            <ul class="tags"><li>Python</li><li>Scikit-learn</li><li>Pandas</li><li>Flask</li><li>Classification</li></ul>
+            <a class="more" href="https://github.com/maryemsoufiane/credit-card-fraud-detection" target="_blank" rel="noopener">View on GitHub →</a>
           </div>
         </details>
 
