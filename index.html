@@ -38,7 +38,7 @@
       <h2>About</h2>
       <div class="prose">
         <p>I'm a software engineer with a Master's degree in Software Engineering for Cloud Computing, building scalable full-stack web applications with <strong>C#</strong>, <strong>.NET</strong>, <strong>React</strong> and <strong>TypeScript</strong>.</p>
-        <p>I design REST APIs, secure them with Keycloak and OAuth 2.0, and ship them with Docker and Azure. After building a fraud-detection model based on SVM, I became especially interested in bringing <strong>AI and machine learning</strong> into real software products.</p>
+        <p>I design REST APIs, secure them with Keycloak and OAuth 2.0, and ship them with Docker and Azure. After building a credit card fraud-detection model with Scikit-learn, I became especially interested in bringing <strong>AI and machine learning</strong> into real software products.</p>
       </div>
     </section>
 
@@ -137,78 +137,122 @@
     </section>
 
     <!-- ===== Projects ===== -->
-    <section id="projects">
-      <h2>Projects<sup>(3)</sup></h2>
-      <div class="stack">
+    <section id="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title">Projects<sup>(6)</sup></h2>
+      <p class="section-intro">Academic and personal projects across backend engineering, event-driven systems, full-stack web development and machine learning.</p>
 
-        <details class="item" open>
-          <summary>
-            <span class="logo" style="color:var(--accent)">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>
-            </span>
-            <span class="meta">
-              <h3>Fraud Detection</h3>
-              <p>Machine Learning</p>
-            </span>
-            <span class="actions"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
-          </summary>
-          <div class="body">
-            <p>A model that flags fraudulent credit card transactions, served through a Flask web app.</p>
-            <ul>
-              <li>Trained on 284k real transactions where only 0.17% are fraud</li>
-              <li>Class-weighted logistic regression with a tuned decision threshold</li>
-              <li>Evaluated with precision, recall and PR-AUC, not just accuracy</li>
-              <li>Flask REST API and web interface that return a fraud probability</li>
-            </ul>
-            <ul class="tags"><li>Python</li><li>Scikit-learn</li><li>Pandas</li><li>Flask</li><li>Classification</li></ul>
-            <a class="more" href="https://github.com/maryemsoufiane/credit-card-fraud-detection" target="_blank" rel="noopener">View on GitHub →</a>
-          </div>
-        </details>
+      <!-- Featured project -->
+      <article class="feature" aria-labelledby="p-shopkafka">
+        <div class="feature-top">
+          <span class="kicker">Featured · Event-Driven Architecture</span>
+          <span class="badge public">Public</span>
+        </div>
+        <h3 id="p-shopkafka">ShopKafka — Event-Driven Shop Management</h3>
+        <p class="lede">A purchase-processing application where a REST API publishes each purchase to Apache Kafka, and independent consumers handle payment, stock updates and real-time customer notifications.</p>
 
-        <details class="item">
-          <summary>
-            <span class="logo" style="color:var(--accent)">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>
-            </span>
-            <span class="meta">
-              <h3>Grades Management App</h3>
-              <p>Full-Stack</p>
-            </span>
-            <span class="actions"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
-          </summary>
-          <div class="body">
-            <p>An Angular / Spring Boot application to manage student grades.</p>
-            <ul>
-              <li>JWT authentication with role-based access</li>
-              <li>Excel import and export of grades</li>
-            </ul>
-            <ul class="tags"><li>Angular</li><li>Java</li><li>Spring Boot</li><li>Spring Security</li><li>MongoDB</li></ul>
-          </div>
-        </details>
+        <!-- Event flow, drawn in CSS -->
+        <ol class="flow" aria-label="Event flow">
+          <li><b>Purchase</b><span>REST API</span></li>
+          <li><b>Payment</b><span>Kafka consumer</span></li>
+          <li><b>Stock</b><span>Kafka consumer</span></li>
+          <li><b>Notify</b><span>SignalR push</span></li>
+        </ol>
 
-        <details class="item">
-          <summary>
-            <span class="logo" style="color:var(--accent)">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>
-            </span>
-            <span class="meta">
-              <h3>Full-Stack App with CI/CD</h3>
-              <p>DevOps</p>
-            </span>
-            <span class="actions"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
-          </summary>
-          <div class="body">
-            <p>An Angular / Spring Boot application with a fully automated delivery pipeline.</p>
-            <ul>
-              <li>Containerized with Docker</li>
-              <li>Build, test and deploy automated with GitHub Actions</li>
-            </ul>
-            <ul class="tags"><li>Angular</li><li>Spring Boot</li><li>Docker</li><li>GitHub Actions</li><li>CI/CD</li></ul>
+        <ul class="points">
+          <li>Services decoupled through three Kafka topics and three consumer groups</li>
+          <li>Payment workflow that accepts or rejects each purchase</li>
+          <li>Stock updates published only after a successful payment</li>
+          <li>At-least-once delivery: manual offset commits and automatic retries</li>
+          <li>Live status pushed to the browser with SignalR</li>
+          <li>Kafka (KRaft) and Kafka UI run in Docker Compose</li>
+        </ul>
+
+        <div class="feature-foot">
+          <ul class="tags"><li>C#</li><li>.NET 10</li><li>ASP.NET Core</li><li>Apache Kafka</li><li>SignalR</li><li>Docker</li></ul>
+          <a class="btn" href="https://github.com/maryemsoufiane/shop-management-kafka" target="_blank" rel="noopener" aria-label="View ShopKafka source code on GitHub">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+            View code
+          </a>
+        </div>
+      </article>
+
+      <!-- Project grid -->
+      <div class="pgrid">
+
+        <article class="pcard" aria-labelledby="p-fraud">
+          <div class="pcard-top"><span class="kicker">AI · Machine Learning</span><span class="badge public">Public</span></div>
+          <h3 id="p-fraud">Credit Card Fraud Detection</h3>
+          <p>A classifier that scores credit card transactions for fraud risk, served through a Flask web interface.</p>
+          <ul class="points">
+            <li>Trained on 284,807 transactions, of which 0.17% are fraud</li>
+            <li>Class-weighted logistic regression with a tuned decision threshold</li>
+            <li>Evaluated with precision, recall and PR-AUC</li>
+          </ul>
+          <ul class="tags"><li>Python</li><li>Scikit-learn</li><li>Pandas</li><li>Flask</li></ul>
+          <div class="pcard-foot">
+            <a class="link" href="https://github.com/maryemsoufiane/credit-card-fraud-detection" target="_blank" rel="noopener" aria-label="View Credit Card Fraud Detection source code on GitHub">View code <span aria-hidden="true">→</span></a>
           </div>
-        </details>
+        </article>
+
+        <article class="pcard" aria-labelledby="p-access">
+          <div class="pcard-top"><span class="kicker">Backend · Security</span><span class="badge private">Private</span></div>
+          <h3 id="p-access">User Access Management API</h3>
+          <p>A stateless Spring Boot REST API for managing user accounts, secured with JWT and role-based access control.</p>
+          <ul class="points">
+            <li>Admin account lifecycle: roles, password resets, lock and unlock</li>
+            <li>Login history kept for auditing</li>
+            <li>Layered design with DTOs and global error handling, plus integration tests</li>
+          </ul>
+          <ul class="tags"><li>Java 17</li><li>Spring Boot</li><li>Spring Security</li><li>JWT</li><li>MySQL</li></ul>
+          <div class="pcard-foot"><span class="locked"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Private repository</span></div>
+        </article>
+
+        <article class="pcard" aria-labelledby="p-quiz">
+          <div class="pcard-top"><span class="kicker">Full-Stack · Real-Time</span><span class="badge private">Private</span></div>
+          <h3 id="p-quiz">QuizCampus — Real-Time Quiz Platform</h3>
+          <p>A role-based quiz platform for schools where teachers publish timed quizzes and follow scores live.</p>
+          <ul class="points">
+            <li>Admin, teacher and student dashboards with route guards</li>
+            <li>Time-boxed multiple-choice quizzes with automatic grading</li>
+            <li>Live score updates through Cloud Firestore</li>
+          </ul>
+          <ul class="tags"><li>Angular 19</li><li>TypeScript</li><li>Firebase Auth</li><li>Cloud Firestore</li><li>Tailwind CSS</li></ul>
+          <div class="pcard-foot"><span class="locked"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Private repository</span></div>
+        </article>
+
+        <article class="pcard" aria-labelledby="p-fuel">
+          <div class="pcard-top"><span class="kicker">Full-Stack · Web</span><span class="badge private">Private</span></div>
+          <h3 id="p-fuel">Fuel Expense Management</h3>
+          <p>A web application where drivers log vehicles, refuels and trips, and see what their driving costs.</p>
+          <ul class="points">
+            <li>Automatic L/100 km and cost-per-km statistics</li>
+            <li>Expense history filtered by vehicle and date range</li>
+            <li>Spring Security login with separate user and admin areas</li>
+          </ul>
+          <ul class="tags"><li>Java 21</li><li>Spring Boot</li><li>Spring Data JPA</li><li>Thymeleaf</li><li>MySQL</li></ul>
+          <div class="pcard-foot"><span class="locked"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Private repository</span></div>
+        </article>
+
+        <article class="pcard" aria-labelledby="p-purchase">
+          <div class="pcard-top"><span class="kicker">Desktop · Business App</span><span class="badge private">Private</span></div>
+          <h3 id="p-purchase">Purchase Management System</h3>
+          <p>A Windows desktop application that covers a small business's purchasing cycle, from supplier to goods receipt.</p>
+          <ul class="points">
+            <li>Suppliers, articles, quotes and purchase orders</li>
+            <li>Goods receipt notes recorded on delivery</li>
+            <li>User login and registration with password rules</li>
+          </ul>
+          <ul class="tags"><li>C#</li><li>.NET Framework</li><li>WinForms</li><li>MySQL</li></ul>
+          <div class="pcard-foot"><span class="locked"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Private repository</span></div>
+        </article>
+
+        <a class="pcard pcard-more" href="https://github.com/maryemsoufiane" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+          <b>More on GitHub</b>
+          <span>Explore other repositories and experiments <span aria-hidden="true">→</span></span>
+        </a>
 
       </div>
-      <a class="more" href="https://github.com/maryemsoufiane" target="_blank" rel="noopener">More on GitHub →</a>
     </section>
 
     <!-- ===== Skills (3D) ===== -->
@@ -249,7 +293,7 @@
               </div>
               <div class="face f2">
                 <h3><em>02</em>AI &amp; ML</h3>
-                <ul class="tags"><li>Python</li><li>Scikit-learn</li><li>Machine Learning</li><li>SVM</li><li>Preprocessing</li><li>Classification</li></ul>
+                <ul class="tags"><li>Python</li><li>Scikit-learn</li><li>Machine Learning</li><li>Logistic Regression</li><li>Preprocessing</li><li>Classification</li></ul>
               </div>
               <div class="face f3">
                 <h3><em>03</em>Cloud &amp; DevOps</h3>
